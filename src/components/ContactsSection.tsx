@@ -1,10 +1,11 @@
 import { LuMail, LuPhone } from "react-icons/lu";
-import { SiGithub, SiInstagram, SiLinkedin, SiWhatsapp } from "react-icons/si";
+import { SiGithub, SiInstagram, SiWhatsapp } from "react-icons/si";
 
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import contact from "../resources/contact";
 import { cn } from "../lib/utils";
+import { BsLinkedin } from "react-icons/bs";
 
 type ContactLinkButtonProps = React.ComponentPropsWithoutRef<"a"> & {
   icon: React.ComponentType<{ className?: string }>;
@@ -26,7 +27,7 @@ const ContactLinkButton = ({
       "bg-neutral-800 text-green-500",
       "hover:bg-green-500 hover:text-black",
       "focus:bg-green-500 focus:text-black focus:outline-none",
-      props.className
+      props.className,
     )}
   >
     <Icon className="size-5" /> {title}
@@ -51,7 +52,7 @@ export default function ContactsSection() {
             <ContactLinkButton
               title="LinkedIn"
               href={contact.linkedin}
-              icon={SiLinkedin}
+              icon={BsLinkedin}
             />
             <ContactLinkButton
               title="Instagram"
@@ -88,7 +89,7 @@ export default function ContactsSection() {
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "inline-block px-4 py-2 rounded-full bg-black text-green-500 hover:bg-stone-800"
+              "inline-block px-4 py-2 rounded-full bg-black text-green-500 hover:bg-stone-800",
             )}
           >
             View Resume
