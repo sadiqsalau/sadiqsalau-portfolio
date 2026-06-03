@@ -2,7 +2,7 @@ import type { Project } from "../../../types/project";
 
 export const project: Project = {
   title: "Kazeem Tanimu",
-  link: "https://kazeemtanimu.com",
+  link: "https://sadiqsalau.github.io/kazeemtanimu",
   tags: ["Client", "React", "TailwindCSS", "Personal Brand Website"],
   description:
     "Personal brand website for Nigerian fashion entrepreneur and strategist.",
