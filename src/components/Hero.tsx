@@ -56,7 +56,7 @@ const HeroLink = (props: React.ComponentProps<typeof NavLink>) => (
     {...props}
     className={({ isActive }) =>
       cn(
-        " uppercase",
+        "uppercase",
         isActive
           ? "text-green-500 font-bold"
           : "text-stone-300 hover:underline hover:text-green-400",
@@ -100,7 +100,7 @@ export default function Hero() {
       </div>
       <div className="flex flex-wrap justify-center gap-4">
         {/* Navigation Links */}
-        <HeroLink to="/">Home</HeroLink>
+        <HeroLink to="/about">About</HeroLink>
         <HeroLink to="/projects">Projects</HeroLink>
         <HeroLink to="/contact">Contact</HeroLink>
       </div>
