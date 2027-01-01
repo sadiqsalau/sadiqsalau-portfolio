@@ -3,6 +3,7 @@ import path from "path-browserify";
 import type { Project, ProjectImage } from "../../types/project";
 
 export const FEATURED_PROJECTS_IDS = [
+  "blinkpos",
   "pluxscore",
   "purrfect-farmer",
   "parcel",
@@ -19,17 +20,20 @@ export const FEATURED_PROJECTS_IDS = [
 ];
 
 const mapProjectImages = (entries: Record<string, ProjectImage>) =>
-  Object.entries(entries).reduce((result, [k, v]) => {
-    const id = path.basename(path.dirname(path.dirname(k)));
+  Object.entries(entries).reduce(
+    (result, [k, v]) => {
+      const id = path.basename(path.dirname(path.dirname(k)));
 
-    if (!result.has(id)) {
-      result.set(id, []);
-    }
+      if (!result.has(id)) {
+        result.set(id, []);
+      }
 
-    result.get(id)?.push(v);
+      result.get(id)?.push(v);
 
-    return result;
-  }, new Map() as Map<string, ProjectImage[]>);
+      return result;
+    },
+    new Map() as Map<string, ProjectImage[]>,
+  );
 
 export const projectsIcon = Object.entries(
   import.meta.glob("./*/*.png", {
@@ -40,11 +44,14 @@ export const projectsIcon = Object.entries(
       h: 80,
       format: "webp",
     },
-  }) as Record<string, string>
-).reduce((result, [k, v]) => {
-  result.set(path.basename(path.dirname(k)), v);
-  return result;
-}, new Map() as Map<string, string>);
+  }) as Record<string, string>,
+).reduce(
+  (result, [k, v]) => {
+    result.set(path.basename(path.dirname(k)), v);
+    return result;
+  },
+  new Map() as Map<string, string>,
+);
 
 export const projectsImages = mapProjectImages(
   import.meta.glob("./*/screenshots/*", {
@@ -54,7 +61,7 @@ export const projectsImages = mapProjectImages(
       as: "metadata",
       format: "webp",
     },
-  })
+  }),
 );
 
 export const projectsPreviewImages = mapProjectImages(
@@ -67,14 +74,14 @@ export const projectsPreviewImages = mapProjectImages(
       withoutEnlargement: "",
       w: 700,
     },
-  })
+  }),
 );
 
 const projects = Object.entries(
   import.meta.glob("./*/index.{ts,tsx}", {
     eager: true,
     import: "default",
-  }) as Record<string, Project>
+  }) as Record<string, Project>,
 )
   .map(([key, project]) => {
     const id = path.basename(path.dirname(key));
@@ -98,7 +105,7 @@ const projects = Object.entries(
   });
 
 export const featuredProjects = projects.filter((item) =>
-  FEATURED_PROJECTS_IDS.includes(item.id)
+  FEATURED_PROJECTS_IDS.includes(item.id),
 );
 
 export default projects;
