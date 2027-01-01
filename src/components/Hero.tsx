@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router";
 import { LuMail, LuPhone } from "react-icons/lu";
 import { SiGithub, SiTelegram, SiWhatsapp, SiX } from "react-icons/si";
+import Photo from "../assets/images/profile-photo.png?width=512&format=webp";
 
 import Button from "./Button";
 import contact from "../resources/contact";
@@ -69,21 +70,28 @@ export default function Hero() {
     <div className="min-h-dvh flex flex-col gap-4 p-8 bg-stone-800">
       <div className="flex items-center grow mx-auto max-w-7xl">
         <div className="flex flex-col items-center gap-1 md:items-start">
+          {/* Profile Photo */}
+          <img src={Photo} alt="Sadiq Salau" className="size-40 rounded-full" />
+
           {/* Intro */}
-          <h1 className="text-green-300 text-8xl text-center font-fredoka-one leading-tight">
+          <h1 className="text-green-300 text-7xl text-center font-fredoka-one leading-tight">
             Sadiq Salau
           </h1>
+
           {/* Tagline */}
           <p className="text-sm uppercase tracking-wide text-stone-300 max-md:text-center">
             Software Engineer
           </p>
+
           {/* Description */}
           <p className="max-md:text-center">
             Building fast, offline-first apps with a strong focus on performance
             and UX.
           </p>
+
           {/* Contact Links */}
           <ContactLinks />
+
           {/* CTA Button */}
           <Button as={Link} to="/projects">
             View My Work
