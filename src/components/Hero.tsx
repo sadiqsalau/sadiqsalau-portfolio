@@ -1,7 +1,7 @@
 import { Link, NavLink } from "react-router";
 import { LuMail, LuPhone } from "react-icons/lu";
 import { SiGithub, SiTelegram, SiWhatsapp, SiX } from "react-icons/si";
-import Photo from "../assets/images/profile-photo.png?width=512&format=webp";
+import Photo from "../assets/images/profile-photo.png?w=512&format=webp";
 
 import Button from "./Button";
 import contact from "../resources/contact";

@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet } from "react-router";
 import Footer from "../components/Footer";
 import SectionsContainer from "../components/SectionsContainer";
 import { cn } from "../lib/utils";
-import Photo from "../assets/images/profile-photo.png?width=80&format=webp";
+import Photo from "../assets/images/profile-photo.png?w=80&format=webp";
 
 const HeaderLink = (props: React.ComponentProps<typeof NavLink>) => (
   <NavLink
